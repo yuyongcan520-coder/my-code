@@ -1,0 +1,265 @@
+{
+  "case": {
+    "project_name": "示例：水下圆柱体侧面面板与压杆稳定性初审",
+    "equipment_type": "underwater_vehicle",
+    "seawater_density_kg_m3": 1025,
+    "seawater_dynamic_viscosity_pa_s": 0.00108,
+    "gravity_m_s2": 9.80665,
+    "water_depth_m": 300,
+    "speed_m_s": 10.28888,
+    "speed_kn": 20,
+    "cylinder_diameter_m": 8.6,
+    "cylinder_length_m": 20,
+    "frontal_area_m2": 172.0,
+    "panel_width_m": 2,
+    "panel_length_m": 15,
+    "panel_area_m2": 30,
+    "panel_angle_deg": 30,
+    "internal_pressure_mpa": 0.101,
+    "external_pressure_mpa": 3.116869875,
+    "material_yield_mpa": 355,
+    "material_E_gpa": 206,
+    "material_density_kg_m3": null,
+    "corrosion_allowance_mm": 0.0,
+    "member_length_m": 1.8,
+    "rod_diameter_mm": 90,
+    "tube_outer_diameter_mm": null,
+    "tube_inner_diameter_mm": null,
+    "axial_load_ton": 20,
+    "end_condition_k": 1.0,
+    "impact_factor": 1.5,
+    "analysis_type": "concept_review",
+    "standard_targets": [
+      "CCS",
+      "DNV",
+      "ABS",
+      "ISO"
+    ],
+    "notes": "此示例包含水动力、静水压差、面板载荷和压杆稳定性。"
+  },
+  "calculations": [
+    {
+      "name": "动压 q",
+      "value": 54253.78897288001,
+      "unit": "Pa",
+      "formula": "q = 0.5 * rho * V^2",
+      "note": "V = 10.289 m/s，rho = 1025.0 kg/m³"
+    },
+    {
+      "name": "动压 q",
+      "value": 0.05425378897288001,
+      "unit": "MPa",
+      "formula": "q_MPa = q / 1e6",
+      "note": "仅为速度动压，不等于所有方向上的法向压差。"
+    },
+    {
+      "name": "面板迎角法向压力估算",
+      "value": 13563.447243219998,
+      "unit": "Pa",
+      "formula": "p_n ≈ Cp * q * sin²(theta)",
+      "note": "theta 为面板平面与来流夹角；平行掠流 theta=0 时法向动压近似为 0，只剩摩擦和局部分离压力。"
+    },
+    {
+      "name": "面板迎角法向力估算",
+      "value": 406903.41729659995,
+      "unit": "N",
+      "formula": "F_n = p_n * A_panel",
+      "note": "A_panel = 30.000 m²"
+    },
+    {
+      "name": "面板迎角法向力估算",
+      "value": 41.49260117334666,
+      "unit": "tf",
+      "formula": "tf = N/(1000*g)",
+      "note": "吨力仅用于工程直观表达。"
+    },
+    {
+      "name": "面板沿流摩擦系数 Cf",
+      "value": 0.0019728229251367415,
+      "unit": "-",
+      "formula": "Cf ≈ 0.075/(log10(Re)-2)^2",
+      "note": "Re_L = 1.465e+08，粗糙、开孔、边缘台阶会明显改变结果。"
+    },
+    {
+      "name": "面板沿流摩擦剪力",
+      "value": 3210.993559836859,
+      "unit": "N",
+      "formula": "F_tau = Cf * q * A_panel",
+      "note": "平行掠流时主要是剪切阻力和局部分离/缝隙诱导压力，不是 q 全部作为法向压力。"
+    },
+    {
+      "name": "圆柱横流雷诺数 Re_D",
+      "value": 83978219.62962964,
+      "unit": "-",
+      "formula": "Re = rho * V * D / mu",
+      "note": "若实际为轴向运动，此项是横流保守审查工况，不代表轴向阻力。"
+    },
+    {
+      "name": "圆柱横流阻力系数 Cd 粗估",
+      "value": 0.7,
+      "unit": "-",
+      "formula": "Cd = f(Re)，工程粗估",
+      "note": "最终应由模型试验或 CFD 修正。"
+    },
+    {
+      "name": "圆柱横流阻力粗估",
+      "value": 6532156.1923347525,
+      "unit": "N",
+      "formula": "F_D = q * Cd * A_proj",
+      "note": "A_proj = 172.000 m²"
+    },
+    {
+      "name": "外部绝对压力",
+      "value": 3.116869875,
+      "unit": "MPa",
+      "formula": "p_ext = rho*g*h + p_atm 或用户输入",
+      "note": "若规范采用表压，需统一压力基准。"
+    },
+    {
+      "name": "内外压差",
+      "value": 3.015869875,
+      "unit": "MPa",
+      "formula": "Delta_p = p_ext - p_int",
+      "note": "正值表示外压大于内压，应重点审查壳体屈曲、密封、舱壁和窗口。"
+    },
+    {
+      "name": "压差作用在面板上的合力",
+      "value": 90476096.25,
+      "unit": "N",
+      "formula": "F = Delta_p * A_panel",
+      "note": "这是法向压力合力，与速度诱导动压载荷不同。"
+    },
+    {
+      "name": "压差作用在面板上的合力",
+      "value": 9225.994223307654,
+      "unit": "tf",
+      "formula": "tf = N/(1000*g)",
+      "note": "静水压差通常远大于平行掠流动压法向载荷。"
+    },
+    {
+      "name": "圆杆截面积",
+      "value": 0.0063617251235193305,
+      "unit": "m²",
+      "formula": "A = pi*d²/4",
+      "note": "有效直径 d = 0.0900 m，已考虑腐蚀裕量。"
+    },
+    {
+      "name": "圆杆惯性矩",
+      "value": 3.220623343781661e-06,
+      "unit": "m⁴",
+      "formula": "I = pi*d⁴/64",
+      "note": "按实心圆杆估算。"
+    },
+    {
+      "name": "压杆细长比",
+      "value": 80.0,
+      "unit": "-",
+      "formula": "lambda = K*L/r",
+      "note": "r = sqrt(I/A)。"
+    },
+    {
+      "name": "Euler 临界载荷",
+      "value": 2020979.424560479,
+      "unit": "N",
+      "formula": "Pcr = pi²*E*I/(K*L)²",
+      "note": "适合细长杆弹性屈曲初估。端部间隙、偏心、侧向力会显著降低承载。"
+    },
+    {
+      "name": "Euler 临界载荷",
+      "value": 206.08254853191244,
+      "unit": "tf",
+      "formula": "tf = N/(1000*g)",
+      "note": "吨力仅用于工程直观表达。"
+    },
+    {
+      "name": "设计轴向压力",
+      "value": 294199.5,
+      "unit": "N",
+      "formula": "P_design = ton_force*1000*g*impact_factor",
+      "note": "输入载荷 20.000 tf，冲击系数 1.500"
+    },
+    {
+      "name": "轴向压应力",
+      "value": 46.245239190285496,
+      "unit": "MPa",
+      "formula": "sigma = P/A",
+      "note": "未计偏心弯矩。"
+    },
+    {
+      "name": "Johnson 临界应力估算",
+      "value": 255.82328412795636,
+      "unit": "MPa",
+      "formula": "sigma_cr = Fy * [1 - Fy/(4*pi²*E)*(KL/r)²]",
+      "note": "仅作中等细长比过渡估计。"
+    }
+  ],
+  "findings": [
+    {
+      "title": "静水压差主导面板法向载荷",
+      "severity": "HIGH",
+      "description": "动压约 0.0543 MPa，内外压差约 3.0159 MPa，动压/压差约 0.018。",
+      "recommendation": "面板、舱壁、密封和开口补强应优先按静水外压/压差进行强度与屈曲校核；速度载荷作为附加工况组合。",
+      "basis": "q=0.5rhoV² 与 Delta_p=p_ext-p_int 对比"
+    },
+    {
+      "title": "小迎角面板存在局部分离和边缘压力集中风险",
+      "severity": "MEDIUM",
+      "description": "当前面板夹角约 30.0°，法向动压按 sin²(theta) 粗估，但边缘、铰链、加强筋可能产生局部峰值。",
+      "recommendation": "建议建立局部 CFD 或采用保守压力系数包络，结构 FEA 使用分布压力而非单一合力。",
+      "basis": "规则引擎 / 工程经验"
+    },
+    {
+      "title": "压杆稳定性初算通过但仍需偏心复核",
+      "severity": "MEDIUM",
+      "description": "Euler 屈曲安全系数约 6.87，但初算未考虑端部间隙、偏心弯矩、侧向流载和冲击。",
+      "recommendation": "补充二阶效应、P-Delta、铰耳间隙、导向套磨损、安装不同轴和疲劳校核。",
+      "basis": "规则引擎 / 工程经验"
+    },
+    {
+      "title": "高速水下运动建议进行湍流和瞬态审查",
+      "severity": "MEDIUM",
+      "description": "速度约 10.29 m/s（20.00 kn），局部流动可能出现分离、涡激振动和附加质量效应。",
+      "recommendation": "CFD 应至少做网格无关性、湍流模型敏感性、壁面 y+ 检查；结构侧应考虑流固耦合或保守动载放大。",
+      "basis": "规则引擎 / 工程经验"
+    },
+    {
+      "title": "压力基准需统一绝压/表压",
+      "severity": "MEDIUM",
+      "description": "外压由水深换算时通常含大气压；液压系统或舱内压力常用表压描述，混用会导致约 0.101 MPa 偏差。",
+      "recommendation": "所有计算书和仿真载荷卡中明确 absolute/gauge pressure，必要时统一转为表压差。",
+      "basis": "规则引擎 / 工程经验"
+    },
+    {
+      "title": "规范合规性不能仅靠经验公式确认",
+      "severity": "INFO",
+      "description": "当前规则引擎给出的是概念审查和危险点提示，不能替代 CCS/DNV/ABS/ISO 等规范条文逐项校核。",
+      "recommendation": "建立规范条款矩阵：设计压力、试验压力、屈曲、疲劳、焊接、无损检测、材料追溯、腐蚀裕量、密封试验、极限/偶然工况。",
+      "basis": "工程审查流程要求"
+    }
+  ],
+  "simulation_plan": [
+    "几何清理：保留影响流场和应力集中的面板边缘、铰链、加强筋、开孔、焊趾；删除不影响结果的小倒角需说明依据。",
+    "材料模型：至少包含弹性模量、泊松比、屈服强度、密度；关键件补充塑性曲线、焊缝折减、低温/海水环境折减。",
+    "边界条件：区分真实铰接、滑移、接触、预紧、限位；避免把柔性支撑错误固定成全约束。",
+    "压力载荷：明确表压/绝压；外压应按深度梯度或等效均布压力；舱内压力、液压压力和外压要组合。",
+    "流体载荷：CFD 输出 pressure + wall shear stress，映射到结构网格；不要只用总阻力替代局部压力分布。",
+    "网格策略：应力集中区至少 3~5 层单元跨越厚度或采用壳单元热点应力方法；CFD 近壁 y+ 与湍流模型匹配。",
+    "接触审查：滑块、导轨、耳轴、销轴、限位块、密封槽必须检查接触压力、边缘压溃和磨损。",
+    "稳定性：外压壳体做线性屈曲 + 非线性缺陷敏感性；压杆做二阶屈曲，考虑初弯曲和偏心。",
+    "疲劳：焊接结构按热点应力或名义应力 S-N 曲线，载荷谱来自任务剖面、波浪、启停和振动。",
+    "验证：用手算、规范公式、试验数据或已有项目对标；输出网格无关性、载荷平衡和反力核对。"
+  ],
+  "load_cases": [
+    "LC-01 静水外压：设计水深下 p_ext - p_int，壳体/面板/舱壁屈曲与强度。",
+    "LC-02 运营速度稳态流载：按实际航向、姿态和面板角度施加压力/剪力分布。",
+    "LC-03 加速/减速附加质量：启动、急停、释放、回收或缆绳张紧瞬态。",
+    "LC-04 误姿态/横流：侧向流、偏航、倾斜、涡激振动包络。",
+    "LC-05 冲击载荷：碰撞、坐底、限位撞击、吊放冲击或波浪砰击。",
+    "LC-06 制造与安装偏差：端部间隙、不同轴、初始弯曲、焊接残余应力。",
+    "LC-07 试验压力：耐压、密封、泄漏、重复加压循环。",
+    "LC-08 疲劳与腐蚀组合：海水腐蚀裕量、阴极保护、焊趾热点应力。",
+    "LC-09 作动器/油缸压杆：最大推力、偏心、耳轴/铰耳接触和二阶屈曲。"
+  ],
+  "llm_commentary": null,
+  "created_at": "2026-05-09T13:54:41"
+}
